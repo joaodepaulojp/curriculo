@@ -127,6 +127,37 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;padding:36px 22px 40p
 .nav .ib.th{order:3}
 }
 @media (max-width:520px){section{padding-top:70px}.card{padding:18px}.tl{padding-left:30px}.job::before{left:-29px}.crs{grid-template-columns:1fr}}
+.pj{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:20px;align-items:start}
+.pjf{border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden;box-shadow:0 30px 70px -45px var(--vi)}
+.pjb{display:flex;align-items:center;gap:6px;padding:11px 14px;border-bottom:1px solid var(--line)}
+.pjb i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.pjb i:nth-child(2){background:#febc2e}.pjb i:nth-child(3){background:#28c840}
+.pju{margin-left:10px;flex:1;font:400 .78rem var(--mono);color:var(--mut);background:var(--bg);border-radius:8px;padding:4px 12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pjv{position:relative;aspect-ratio:1749/928;overflow:hidden;background:var(--bg)}
+.pjv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.pjf:hover .pjv img{transform:scale(1.04)}
+.pji{padding:20px 22px;display:grid;gap:12px}
+.pji h3{margin:0;font-size:1.35rem;color:var(--hd)}.pji p{margin:0;color:var(--mut)}
+.pjs{animation:pjin .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes pjin{from{opacity:0;transform:translateY(14px)}}
+.pjl{display:grid;gap:12px}
+.pjt{all:unset;box-sizing:border-box;cursor:pointer;display:block;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--tx);transition:.3s;position:relative;overflow:hidden}
+.pjt:hover{border-color:var(--cy);transform:translateX(4px)}
+.pjt:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
+.pjt.on{border:2px solid var(--cy);padding:13px 15px}
+.pjt b{display:block;color:var(--hd);font-weight:600}.pjt small{color:var(--mut)}
+.pjt.lk{border-style:dashed}.pjt.lk b::after{content:" ↗";color:var(--cy)}
+.pjp{position:absolute;left:0;bottom:0;height:3px;width:0;background:linear-gradient(90deg,var(--cy),var(--vi))}
+.pjt.on .pjp{animation:pjpb 6s linear forwards}
+.pj:hover .pjt.on .pjp{animation-play-state:paused}
+@keyframes pjpb{to{width:100%}}
+@media (max-width:860px){.pj{grid-template-columns:1fr}.pjl{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.pjt{text-align:center;padding:12px 6px;font-size:.85rem}.pjt.on{padding:11px 5px}.pjt small{display:none}.pjt:hover{transform:none}.pjt:not(.lk) b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pjt.lk{grid-column:1/-1;text-align:left;padding:14px 16px;font-size:1rem;margin-top:4px}.pjt.lk small{display:block}}
+.lsw{display:flex;border:1px solid var(--line);border-radius:99px;background:var(--card);padding:3px}
+.lsw button{all:unset;cursor:pointer;font:600 .74rem var(--mono);padding:5px 10px;border-radius:99px;color:var(--mut);transition:.25s}
+.lsw button:hover{color:var(--hd)}
+.lsw button:focus-visible{outline:2px solid var(--cy)}
+.lsw button[aria-pressed="true"]{background:linear-gradient(120deg,var(--cy),var(--vi));color:#06101c}
+@media (max-width:1000px){.links a{padding:6px 8px;font-size:.84rem}}
+@media (max-width:520px){.nav{gap:10px}.lsw button{padding:5px 8px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -135,7 +166,8 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;padding:36px 22px 40p
 <header id="hd"><div class="nav">
 <a class="logo" href="#topo" aria-label="Início">JP<i>.</i></a>
 <nav class="links" id="lk" aria-label="Principal">
-<a href="#sobre">Sobre</a><a href="#experiencias">Experiências</a><a href="#formacao">Formação</a><a href="#skills">Skills</a><a href="#cursos">Cursos</a><a href="#contato">Contato</a></nav>
+<a href="#sobre">Sobre</a><a href="#experiencias">Experiências</a><a href="#formacao">Formação</a><a href="#projetos">Projetos</a><a href="#skills">Skills</a><a href="#cursos">Cursos</a><a href="#contato">Contato</a></nav>
+<div class="lsw" role="group" aria-label="Idioma"><button data-l="pt" aria-pressed="true">PT</button><button data-l="en" aria-pressed="false">EN</button><button data-l="es" aria-pressed="false">ES</button></div>
 <button class="ib th" id="th" aria-label="Alternar tema claro ou escuro">◐</button>
 <button class="ib" id="mb" aria-label="Abrir menu" aria-expanded="false">☰</button>
 </div></header>
@@ -177,6 +209,10 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;padding:36px 22px 40p
 
 <section id="experiencias"><h2>Experiências</h2><div class="tl" id="tl"><div class="fill" id="fill"></div></div></section>
 <section id="formacao"><h2>Formação</h2><div class="grid" id="edu"></div></section>
+<section id="projetos"><h2>Projetos</h2>
+<div class="pj rv" id="pj"><div class="pjf"><div class="pjb"><i></i><i></i><i></i><span class="pju" id="pju"></span></div><div class="pjv" id="pjv"></div><div class="pji pjs" id="pji"></div></div>
+<div class="pjl" id="pjl" role="group" aria-label="Projetos"></div></div></section>
+
 
 <section id="skills"><h2>Skills</h2>
 <div class="mq rv" aria-hidden="true"><div class="mt" id="mt"></div></div>
@@ -241,6 +277,86 @@ c.addEventListener("pointerleave",()=>c.style.transform="")});
 const roles=["Desenvolvedor de Sistemas","Pós-graduado em Inteligência Artificial","Front-End e Back-End"],ro=$("#role");
 if(!rm){let i=0,j=roles[0].length,del=false;ro.textContent=roles[0];
 const tick=()=>{const w=roles[i];if(!del){j++;ro.textContent=w.slice(0,j);if(j===w.length){del=true;return setTimeout(tick,1800)}}else{j--;ro.textContent=w.slice(0,j);if(j===0){del=false;i=(i+1)%roles.length}}setTimeout(tick,del?28:60)};setTimeout(()=>{del=true;tick()},2200)}
+
+const PJ=[
+{n:"FSW Barber",s:"Agendamento em barbearias",u:"barberapp-teal.vercel.app",l:"https://barberapp-teal.vercel.app/",r:"https://github.com/joaodepaulojp/barberapp",d:"Aplicativo para agendar serviços em barbearias: busca, listas de recomendadas e populares com avaliação, e reserva de horário.",t:["TypeScript","HTML","CSS","Next.js","Prisma","Vercel"],i:"img/fsw-barber.jpg"},
+{n:"JP Donalds",s:"Autoatendimento de lanchonete",u:"mc-donalds-phi.vercel.app",l:"https://mc-donalds-phi.vercel.app/",r:"https://github.com/joaodepaulojp/mc-donalds",d:"Totem de autoatendimento para uma lanchonete: o cliente escolhe se vai comer no local ou levar e segue para montar o pedido.",t:["TypeScript","HTML","CSS","Next.js","Prisma","Vercel"],i:"img/jp-donalds.jpg"},
+{n:"Hashwatch",s:"Loja de pulseiras",u:"apple-watch-dpx.vercel.app",l:"https://apple-watch-dpx.vercel.app/",r:"https://github.com/joaodepaulojp/apple-watch",d:"Página de produto inspirada na loja da Apple, com escolha de cor e tamanho da caixa, galeria de imagens, preço parcelado, prazo de entrega e botão para colocar na sacola.",t:["HTML","CSS","JavaScript","Vercel"],i:"img/hashwatch.jpg"}];
+const pjV=$("#pjv"),pjI=$("#pji"),pjL=$("#pjl");let pc=0,pt,pHov=false,pVis=false;
+const pjBtns=()=>pjL.querySelectorAll("button.pjt");
+const pjShow=i=>{pc=i;const p=PJ[i];$("#pju").textContent=p.u;
+pjV.innerHTML=`<img src="${p.i}" alt="Tela inicial do projeto ${p.n}" loading="lazy">`;
+pjI.classList.remove("pjs");void pjI.offsetWidth;pjI.classList.add("pjs");
+pjI.innerHTML=`<h3>${p.n}</h3><p>${p.d}</p><div class="chips">${p.t.map(t=>`<span class="chip">${t}</span>`).join("")}</div><div class="btns"><a class="btn p" href="${p.l}" target="_blank" rel="noopener">Abrir projeto</a><a class="btn" href="${p.r}" target="_blank" rel="noopener">GitHub</a></div>`;
+pjBtns().forEach(b=>b.classList.remove("on"));void pjL.offsetWidth;
+pjBtns().forEach((b,k)=>{b.classList.toggle("on",k===i);b.setAttribute("aria-pressed",k===i)});
+clearTimeout(pt);if(!rm&&pVis&&!pHov)pt=setTimeout(()=>pjShow((i+1)%PJ.length),6000)};
+PJ.forEach((p,i)=>{const b=document.createElement("button");b.className="pjt";b.innerHTML=`<b>${p.n}</b><small>${p.s}</small><span class="pjp"></span>`;b.onclick=()=>pjShow(i);pjL.append(b)});
+const pg=document.createElement("a");pg.className="pjt lk";pg.href="https://github.com/joaodepaulojp";pg.target="_blank";pg.rel="noopener";pg.innerHTML="<b>Acessar repositório</b><small>github.com/joaodepaulojp</small>";pjL.append(pg);
+pjL.addEventListener("keydown",e=>{const n=PJ.length;if(e.key==="ArrowDown"||e.key==="ArrowRight"){e.preventDefault();pjShow((pc+1)%n);pjBtns()[pc].focus()}if(e.key==="ArrowUp"||e.key==="ArrowLeft"){e.preventDefault();pjShow((pc+n-1)%n);pjBtns()[pc].focus()}});
+$("#pj").addEventListener("pointerenter",()=>{pHov=true;clearTimeout(pt)});$("#pj").addEventListener("pointerleave",()=>{pHov=false;pjShow(pc)});
+new IntersectionObserver(e=>{pVis=e[0].isIntersecting;if(pVis)pjShow(pc);else clearTimeout(pt)},{threshold:.25}).observe($("#pj"));
+pjShow(0);
+
+/* ---- i18n: PT (padrão), EN, ES ---- */
+const TR={
+"Sobre":["About","Sobre mí"],"Experiências":["Experience","Experiencia"],"Formação":["Education","Formación"],"Projetos":["Projects","Proyectos"],"Skills":["Skills","Habilidades"],"Cursos":["Courses","Cursos"],"Contato":["Contact","Contacto"],
+"Olá, eu sou":["Hi, I’m","Hola, soy"],
+"Formado em Análise e Desenvolvimento de Sistemas e pós-graduado em Inteligência Artificial. Trabalho com desenvolvimento, suporte e sustentação de sistemas, em Fortaleza (CE).":["Graduated in Systems Analysis and Development, with a postgraduate degree in Artificial Intelligence. I work in systems development, support and maintenance, based in Fortaleza (CE), Brazil.","Graduado en Análisis y Desarrollo de Sistemas, con posgrado en Inteligencia Artificial. Trabajo en desarrollo, soporte y mantenimiento de sistemas, en Fortaleza (CE), Brasil."],
+"Chamar no WhatsApp":["Message me on WhatsApp","Escríbeme por WhatsApp"],"Enviar e-mail":["Send an email","Enviar correo"],"Ver experiências":["See experience","Ver experiencia"],
+"Sobre mim":["About me","Sobre mí"],"Cursos complementares":["Additional courses","Cursos complementarios"],"Idiomas":["Languages","Idiomas"],"Interesses":["Interests","Intereses"],
+"Sou desenvolvedor formado em Análise e Desenvolvimento de Sistemas e pós-graduado em Inteligência Artificial.":["I am a developer with a degree in Systems Analysis and Development and a postgraduate degree in Artificial Intelligence.","Soy desarrollador graduado en Análisis y Desarrollo de Sistemas, con posgrado en Inteligencia Artificial."],
+"Tenho experiência com desenvolvimento, suporte e sustentação de sistemas. Busco evoluir continuamente e atuar em equipes que valorizem inovação, colaboração e qualidade no desenvolvimento de sistemas.":["I have experience in systems development, support and maintenance. I aim to keep growing and to work in teams that value innovation, collaboration and quality in systems development.","Tengo experiencia en desarrollo, soporte y mantenimiento de sistemas. Busco evolucionar continuamente y trabajar en equipos que valoren la innovación, la colaboración y la calidad en el desarrollo de sistemas."],
+"e-mail":["email","correo"],"currículo":["résumé","currículum"],"Baixar currículo em PDF":["Download résumé (PDF)","Descargar currículum (PDF)"],
+"experiências profissionais":["work experiences","experiencias profesionales"],"formações concluídas":["completed degrees","formaciones concluidas"],"cursos complementares":["additional courses","cursos complementarios"],"tecnologias e ferramentas":["technologies and tools","tecnologías y herramientas"],
+"Estagiário":["Intern","Pasante"],"Editor":["Editor","Editor"],"Desenvolvedor":["Developer","Desarrollador"],
+"· Tribunal Regional do Trabalho da 7ª Região":["· Regional Labor Court, 7th Region (TRT-7)","· Tribunal Regional del Trabajo de la 7ª Región (TRT-7)"],
+"Ago 2022 → Jan 2024":["Aug 2022 → Jan 2024","Ago 2022 → Ene 2024"],"Abr 2020 → Nov 2020":["Apr 2020 → Nov 2020","Abr 2020 → Nov 2020"],"Ago 2017 → Dez 2017":["Aug 2017 → Dec 2017","Ago 2017 → Dic 2017"],"Abr 2025 → Atualmente":["Apr 2025 → Present","Abr 2025 → Actualidad"],
+"Fortaleza, CE · Presencial":["Fortaleza, CE · On-site","Fortaleza, CE · Presencial"],"Fortaleza, CE · Remoto":["Fortaleza, CE · Remote","Fortaleza, CE · Remoto"],"Crateús, CE · Presencial":["Crateús, CE · On-site","Crateús, CE · Presencial"],"Fortaleza, CE · Projeto pessoal":["Fortaleza, CE · Personal project","Fortaleza, CE · Proyecto personal"],
+"Integrei o time de Desenvolvimento e Sustentação de Sistemas.":["Joined the Systems Development and Maintenance team.","Integré el equipo de Desarrollo y Mantenimiento de Sistemas."],
+"Contribuí na resolução de chamados de incidentes e requisições, em sua maioria solucionados diretamente via banco de dados (PostgreSQL).":["Helped resolve incident and service tickets, most of them solved directly through the database (PostgreSQL).","Contribuí a resolver tickets de incidentes y solicitudes, en su mayoría solucionados directamente en la base de datos (PostgreSQL)."],
+"Adquiri experiência com desenvolvimento e com tecnologias de gerenciamento de conteúdo (CMS), principalmente o Joomla.":["Gained experience in development and content management systems (CMS), mainly Joomla.","Adquirí experiencia en desarrollo y en sistemas de gestión de contenidos (CMS), principalmente Joomla."],
+"Coloquei em prática conhecimentos teóricos de Metodologias Ágeis.":["Put theoretical knowledge of Agile Methodologies into practice.","Puse en práctica conocimientos teóricos de Metodologías Ágiles."],
+"Atuei na edição de imagens e vídeos para diferentes projetos.":["Edited images and videos for different projects.","Trabajé en la edición de imágenes y videos para distintos proyectos."],
+"Utilizei Photoshop para tratamento e manipulação de imagens e Sony Vegas Pro para edição, montagem e finalização de vídeos, buscando qualidade visual e coerência estética.":["Used Photoshop to retouch and manipulate images and Sony Vegas Pro to edit, assemble and finish videos, aiming for visual quality and aesthetic consistency.","Utilicé Photoshop para el tratamiento y la manipulación de imágenes y Sony Vegas Pro para la edición, el montaje y la finalización de videos, buscando calidad visual y coherencia estética."],
+"Estágio para colocar em prática os conhecimentos do curso técnico em informática.":["Internship to apply what I learned in the technical computing course.","Pasantía para poner en práctica lo aprendido en el curso técnico de informática."],
+"Contribuí no desenvolvimento do site da empresa.":["Contributed to the development of the company website.","Contribuí al desarrollo del sitio web de la empresa."],
+"Realizei manutenção em computadores, upgrade de hardware e instalação de softwares.":["Performed computer maintenance, hardware upgrades and software installation.","Realicé mantenimiento de computadoras, actualización de hardware e instalación de software."],
+"Organizei e preenchi planilhas no Excel e apoiei o time de atendimento e vendas, realizando cotações e vendas.":["Organized and filled in Excel spreadsheets and supported the customer service and sales team, preparing quotes and making sales.","Organicé y completé hojas de cálculo en Excel y apoyé al equipo de atención y ventas, realizando cotizaciones y ventas."],
+"Pós-Graduação em Inteligência Artificial":["Postgraduate Degree in Artificial Intelligence","Posgrado en Inteligencia Artificial"],"Análise e Desenvolvimento de Sistemas":["Systems Analysis and Development","Análisis y Desarrollo de Sistemas"],"Técnico em Informática":["Technical Diploma in Computing","Técnico en Informática"],
+"Concluído em 2026":["Completed in 2026","Concluido en 2026"],"Concluído em 2023":["Completed in 2023","Concluido en 2023"],"Concluído em 2017":["Completed in 2017","Concluido en 2017"],
+"Tecnologias":["Technologies","Tecnologías"],"Banco de dados":["Databases","Bases de datos"],"Outros":["Other","Otros"],
+"Inglês":["English","Inglés"],"Espanhol":["Spanish","Español"],"Intermediário":["Intermediate","Intermedio"],
+"Desenvolvimento Web":["Web Development","Desarrollo Web"],"Desenvolvimento de Software":["Software Development","Desarrollo de Software"],"Inteligência Artificial":["Artificial Intelligence","Inteligencia Artificial"],"Automação":["Automation","Automatización"],
+"Academia":["Gym","Gimnasio"],"Basquete":["Basketball","Baloncesto"],"Filmes":["Movies","Películas"],"Séries":["TV series","Series"],"Games":["Gaming","Videojuegos"],"PC Gamer":["Gaming PC","PC gamer"],"Eletrônicos":["Electronics","Electrónica"],
+"Vamos conversar?":["Shall we talk?","¿Hablamos?"],"Aberto a novas oportunidades e projetos. Me chame por e-mail ou WhatsApp.":["Open to new opportunities and projects. Reach me by email or WhatsApp.","Abierto a nuevas oportunidades y proyectos. Escríbeme por correo o WhatsApp."],
+"Agendamento em barbearias":["Barbershop booking","Reservas en barberías"],"Autoatendimento de lanchonete":["Fast-food self-service","Autoservicio de restaurante"],"Loja de pulseiras":["Watch band store","Tienda de correas"],
+"Aplicativo para agendar serviços em barbearias: busca, listas de recomendadas e populares com avaliação, e reserva de horário.":["App for booking barbershop services: search, recommended and popular lists with ratings, and appointment booking.","Aplicación para reservar servicios en barberías: búsqueda, listas de recomendadas y populares con valoración, y reserva de horario."],
+"Totem de autoatendimento para uma lanchonete: o cliente escolhe se vai comer no local ou levar e segue para montar o pedido.":["Self-service kiosk for a fast-food restaurant: the customer chooses to eat in or take away and then builds the order.","Tótem de autoservicio para un restaurante de comida rápida: el cliente elige si come en el local o para llevar y sigue para armar el pedido."],
+"Página de produto inspirada na loja da Apple, com escolha de cor e tamanho da caixa, galeria de imagens, preço parcelado, prazo de entrega e botão para colocar na sacola.":["Product page inspired by Apple’s store, with color and case size selection, image gallery, installment pricing, delivery estimate and an add-to-bag button.","Página de producto inspirada en la tienda de Apple, con selección de color y tamaño de caja, galería de imágenes, precio en cuotas, plazo de entrega y botón para añadir a la bolsa."],
+"Abrir projeto":["Open project","Abrir proyecto"],"Acessar repositório":["Visit repository","Acceder al repositorio"],
+'"Desenvolvedor de Sistemas"':['"Systems Developer"','"Desarrollador de Sistemas"'],'"Inteligência Artificial"':['"Artificial Intelligence"','"Inteligencia Artificial"'],'"Inglês B1"':['"English B1"','"Inglés B1"'],'"Espanhol B2"':['"Spanish B2"','"Español B2"'],
+"cargo":["role","cargo"],"pos":["postgrad","posgrado"],"local":["location","ubicacion"],"idiomas":["languages","idiomas"],"aberto":["open","abierto"],
+"Início":["Home","Inicio"],"Principal":["Main","Principal"],"Idioma":["Language","Idioma"],"Alternar tema claro ou escuro":["Toggle light or dark theme","Alternar tema claro u oscuro"],"Abrir menu":["Open menu","Abrir menú"],
+"João de Paulo — Desenvolvedor de Sistemas":["João de Paulo — Systems Developer","João de Paulo — Desarrollador de Sistemas"]
+};
+const RL={pt:[...roles],en:["Systems Developer","Postgraduate in Artificial Intelligence","Front-End and Back-End"],es:["Desarrollador de Sistemas","Posgraduado en Inteligencia Artificial","Front-End y Back-End"]};
+const HL={pt:"pt-BR",en:"en",es:"es"},orig=new WeakMap(),T0=document.title;let cur="pt";
+const tx=(t,raw)=>{const e=TR[t];return cur==="pt"||!e?raw:raw.replace(t,()=>e[cur==="en"?0:1])};
+const trNode=n=>{if(!orig.has(n))orig.set(n,n.nodeValue);const raw=orig.get(n),o=tx(raw.trim(),raw);if(n.nodeValue!==o)n.nodeValue=o};
+const walk=r=>{const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const p=n.parentElement;if(p&&!p.closest("script,style,#role"))trNode(n)}};
+const pjAlt=()=>{const im=pjV.querySelector("img");if(im)im.alt={pt:"Tela inicial do projeto ",en:"Home screen of the project ",es:"Pantalla inicial del proyecto "}[cur]+PJ[pc].n};
+const setLang=l=>{cur=l;document.documentElement.lang=HL[l];walk(document.body);
+document.querySelectorAll("[aria-label]").forEach(e=>{e.dataset.al??=e.getAttribute("aria-label");e.setAttribute("aria-label",tx(e.dataset.al,e.dataset.al))});
+document.title=tx(T0,T0);roles.splice(0,3,...RL[l]);if(rm)ro.textContent=roles[0];
+document.querySelectorAll(".lsw button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));
+pjAlt();try{localStorage.setItem("jp-lang",l)}catch(e){}};
+new MutationObserver(()=>{if(cur!=="pt")walk(pjI);pjAlt()}).observe(pjI,{childList:true});
+new MutationObserver(pjAlt).observe(pjV,{childList:true});
+document.querySelectorAll(".lsw button").forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+let sv;try{sv=localStorage.getItem("jp-lang")}catch(e){}
+const nl=(navigator.language||"pt").slice(0,2);
+setLang(HL[sv]?sv:(HL[nl]?nl:"pt"));
 </script>
 </body>
 </html>
